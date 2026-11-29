@@ -1,6 +1,6 @@
 # mac-input-fixes
 
-macOS 입력 관련 불편 두 가지를 고치는 작은 스크립트 모음. 각각 독립적으로 쓴다.
+macOS 입력·화면 관련 불편을 고치는 작은 스크립트 모음. 각각 독립적으로 쓴다.
 
 ## 1. swipe-guard — 페이지 쓸어넘기기 자동 복구
 
@@ -38,6 +38,27 @@ macOS 한영 전환 딜레이는 사용하는 방식에 따라 원인이 다르�
 - **Caps Lock 사용자**: `~/Library/LaunchAgents/local.hangul-switch.plist`를 등록해 재부팅 후에도 Caps Lock → `F18` 매핑을 유지하고, 기존 "Caps Lock 키로 ABC 입력 소스 전환" 옵션은 끈다. (`Caps Lock`을 길게 눌러 대문자 고정하는 기능은 꺼진다.)
 - 바꾸기 전 설정을 `~/Library/Logs/symbolichotkeys.backup.*.plist` 에 백업하고, 되돌리는 명령을 출력한다.
 - 입력 소스가 둘(예: ABC + 한글)일 때 의도대로 동작한다. 셋 이상이면 "다음 소스"가 순서대로 돈다.
+
+## 3. osd-reset — 멈춘 밝기·볼륨 창 닫기
+
+macOS 27 에서 밝기 창(Control Center의 "디스플레이" 슬라이더)이 간헐적으로 화면에 남아 사라지지 않는다.
+밝기 키를 뗀 신호(key-up)를 다른 프로그램이 가로채면 Control Center가 키가 계속 눌린 것으로 보고 창을 닫지 않는다
+([BetterDisplay #5846](https://github.com/waydabber/BetterDisplay/issues/5846)).
+키보드 입력을 가로채는 프로그램(Codex/ChatGPT Computer Use 등)을 쓸 때 보인다는 사용자 보고가 있으나, 원인으로 확인되지는 않았다.
+
+```bash
+./osd-reset.sh
+```
+
+- Control Center를 재시작한다. macOS가 바로 다시 띄우고, 메뉴 막대 아이콘이 잠깐 깜빡인다.
+- 계속 반복되면 Codex Computer Use 헬퍼(`SkyComputerUseService`)도 재시작한다. 진행 중인 Computer Use 작업은 끊긴다
+  ([openai/codex #53861](https://github.com/openai/codex/issues/53861)).
+
+```bash
+./osd-reset.sh --codex
+```
+
+- 스크립트 대신 밝기 키를 한 번 눌렀다 떼도 풀릴 수 있다.
 
 ## 설치
 
