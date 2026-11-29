@@ -9,6 +9,22 @@ PLIST=$HOME/Library/LaunchAgents/$LABEL.plist
 LOG=$HOME/Library/Logs/swipe-guard.log
 KEY=AppleEnableSwipeNavigateWithScrolls
 
+# 처음 한 번, 터미널에서 직접 실행했을 때만 Star 여부를 묻는다. y를 눌러야만 누른다.
+ask_star() {
+  local mark=$HOME/.config/mac-input-fixes/star-asked repo=sj0618/mac-input-fixes
+  [[ -t 0 && -t 1 && ! -e $mark ]] || return 0
+  mkdir -p ${mark:h} && touch $mark
+  if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
+    if read -q "?도움이 됐다면 GitHub에서 $repo 에 Star를 누를까요? [y/N] "; then
+      echo; gh api -X PUT /user/starred/$repo >/dev/null && echo "Star 감사합니다!"
+    else
+      echo
+    fi
+  else
+    echo "도움이 됐다면 Star 부탁드립니다: https://github.com/$repo"
+  fi
+}
+
 case "${1:-check}" in
 check)
   [[ "$(defaults read -g $KEY 2>/dev/null)" == 1 ]] && exit 0
@@ -32,7 +48,7 @@ install)
 </dict></plist>
 PL
   launchctl bootout gui/$UID/$LABEL 2>/dev/null
-  launchctl bootstrap gui/$UID $PLIST && echo "설치 완료. 복구 기록: $LOG"
+  launchctl bootstrap gui/$UID $PLIST && echo "설치 완료. 복구 기록: $LOG" && ask_star
   ;;
 uninstall)
   launchctl bootout gui/$UID/$LABEL 2>/dev/null
