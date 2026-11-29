@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img" aria-label="mac-input-fixes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="220" rx="20" fill="url(#bg)"/>
+  <!-- key caps -->
+  <g font-family="-apple-system, 'SF Pro Display', 'Apple SD Gothic Neo', 'Helvetica Neue', sans-serif" font-weight="600">
+    <rect x="48" y="62" width="96" height="96" rx="16" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="96" y="122" text-anchor="middle" font-size="34" fill="#f8fafc">한/A</text>
+    <rect x="160" y="62" width="96" height="96" rx="16" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <text x="208" y="124" text-anchor="middle" font-size="44" fill="#fbbf24">☀</text>
+    <text x="300" y="104" font-size="44" fill="#f8fafc">mac-input-fixes</text>
+    <text x="302" y="144" font-size="20" font-weight="400" fill="#cbd5e1">한영 딜레이 · 로지텍 스와이프 꺼짐 · 밝기 창 안 사라짐</text>
+    <text x="302" y="172" font-size="16" font-weight="400" fill="#94a3b8">Small zsh fixes for macOS — no sudo, no dependencies</text>
+  </g>
+</svg>
